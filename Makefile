@@ -1,14 +1,14 @@
 .PHONY: install dev backend frontend stop clean help
 
 help:
-	@echo "Text-to-SQL AI - Available Commands:"
+	@echo "Text-to-SQL — Available Commands:"
 	@echo ""
-	@echo "  make install    - Install all dependencies (backend + frontend)"
-	@echo "  make dev        - Run both backend and frontend servers"
+	@echo "  make install    - Install backend + frontend dependencies"
+	@echo "  make dev        - Run backend and frontend together"
 	@echo "  make backend    - Run backend only"
 	@echo "  make frontend   - Run frontend only"
 	@echo "  make stop       - Stop all running servers"
-	@echo "  make clean      - Clean all dependencies and databases"
+	@echo "  make clean      - Remove cache, node_modules, and local DB"
 	@echo ""
 
 install:
@@ -19,8 +19,8 @@ install:
 	@echo "✅ All dependencies installed!"
 
 dev:
-	@echo "Starting Text-to-SQL AI..."
-	@echo "Backend: http://127.0.0.1:8000"
+	@echo "Starting Text-to-SQL..."
+	@echo "Backend:  http://127.0.0.1:8000"
 	@echo "Frontend: http://localhost:5173"
 	@echo ""
 	@echo "Press Ctrl+C to stop both servers"

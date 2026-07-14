@@ -1,104 +1,88 @@
-# Text-to-SQL AI
+# Text-to-SQL
 
-> Convert natural language into any SQL operation and execute it in real-time — SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, REPLACE, PRAGMA, and EXPLAIN.
+[![CI](https://github.com/guptaom31619-prog/Text-to-SQL/actions/workflows/ci.yml/badge.svg)](https://github.com/guptaom31619-prog/Text-to-SQL/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[![Python](https://img.shields.io/badge/Python-3.13+-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Demo project: convert **natural language** into SQL, run it against a multi-table SQLite database, and see results instantly — powered by **GPT-4o-mini**, **FastAPI**, and **React**.
 
----
-
-## Quick Start
-
-```bash
-git clone <your-repo-url>
-cd "Text to SQL"
-
-cp backend/.env.example backend/.env
-# Add your OpenAI API key to backend/.env
-
-make install
-make dev
-```
-
-Open **http://localhost:5173**
+> Portfolio / learning demo — run locally. Not a production deployment.
 
 ---
 
 ## Features
 
-- AI-powered natural language to SQL conversion (GPT-4o-mini)
-- **Full SQL support** — SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, DROP TABLE, ALTER TABLE, REPLACE INTO, PRAGMA, EXPLAIN QUERY PLAN
-- Multi-table SQLite database with foreign keys (customers, products, orders, order_items)
-- Live schema introspection — newly created tables are immediately available to the LLM
-- 12 built-in example queries across all operation types
-- DML results show rows affected; DDL/PRAGMA show execution status
-- Responsive, modern UI with query-type badges and color-coded suggestions
-- Automated CI/CD pipeline with security scanning
+- Natural language → SQL with OpenAI GPT-4o-mini
+- Full SQL support: `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `REPLACE`, `CREATE`, `ALTER`, `DROP`, `PRAGMA`, `EXPLAIN`
+- Multi-table SQLite schema with foreign keys (`customers`, `products`, `orders`, `order_items`)
+- Live schema introspection — new tables are available to the LLM immediately
+- Built-in example prompts across query types
+- Color-coded query-type badges in the UI
+- GitHub Actions CI on every push
 
 ---
 
-## Project Structure
+## Architecture
 
 ```
-Text to SQL/
+Natural language → FastAPI /query → GPT-4o-mini → SQL → SQLite → Results → React UI
+```
+
+| Layer | Tech |
+|-------|------|
+| Backend | Python 3.11+, FastAPI, Uvicorn, Pydantic |
+| LLM | OpenAI GPT-4o-mini |
+| Database | SQLite (auto-seeded on startup) |
+| Frontend | React 19, Vite 7 |
+| CI | GitHub Actions |
+
+---
+
+## Project structure
+
+```
+Text-to-SQL/
+├── .github/workflows/ci.yml   # Security, backend, frontend checks
 ├── backend/
-│   ├── main.py              # FastAPI app + routes
-│   ├── database.py          # DB init, execute_sql, live schema introspection
-│   ├── llm.py               # OpenAI integration + prompt
-│   ├── models.py            # Pydantic request/response models
-│   ├── requirements.txt     # Python dependencies
-│   └── .env.example         # Environment template
+│   ├── main.py                # FastAPI app + routes
+│   ├── database.py            # Schema, seed data, SQL execution
+│   ├── llm.py                 # OpenAI SQL generation
+│   ├── models.py              # Pydantic request/response models
+│   ├── requirements.txt
+│   └── .env.example
 ├── frontend/
-│   ├── src/
-│   │   ├── App.jsx          # Main UI component
-│   │   ├── App.css          # Styles
-│   │   ├── main.jsx         # React entry point
-│   │   └── index.css        # Base reset
+│   ├── src/                   # React UI
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
-├── .github/workflows/
-│   └── ci.yml               # CI/CD pipeline
-├── Makefile                  # Dev commands
-├── security-check.sh        # Pre-push security scan
-├── .gitignore
+├── Makefile
+├── security-check.sh
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## Setup
+## Quick start
 
 ### Prerequisites
 
-- Python 3.13+
+- Python 3.11+
 - Node.js 18+
-- OpenAI API key
+- [OpenAI API key](https://platform.openai.com/api-keys)
 
-### Installation
-
-```bash
-make install
-```
-
-### Configure Environment
+### Setup
 
 ```bash
+git clone https://github.com/guptaom31619-prog/Text-to-SQL.git
+cd Text-to-SQL
+
 cp backend/.env.example backend/.env
-```
+# Set OPENAI_API_KEY=sk-... in backend/.env
 
-Add your key to `backend/.env`:
-
-```
-OPENAI_API_KEY=sk-...
-```
-
-### Run
-
-```bash
+make install
 make dev
 ```
 
@@ -106,128 +90,81 @@ make dev
 |---------|-----|
 | Frontend | http://localhost:5173 |
 | Backend API | http://127.0.0.1:8000 |
-| API Docs (Swagger) | http://127.0.0.1:8000/docs |
+| API docs | http://127.0.0.1:8000/docs |
 
 ---
 
-## Available Commands
+## Commands
 
 | Command | Description |
 |---------|-------------|
-| `make dev` | Run backend + frontend together |
-| `make install` | Install all dependencies |
-| `make backend` | Run backend only |
-| `make frontend` | Run frontend only |
-| `make stop` | Stop all servers |
-| `make clean` | Clean deps, cache, and database |
+| `make install` | Install backend + frontend dependencies |
+| `make dev` | Run backend and frontend together |
+| `make backend` | Backend only |
+| `make frontend` | Frontend only |
+| `make stop` | Stop running servers |
+| `make clean` | Remove cache, `node_modules`, and local DB |
+| `./security-check.sh` | Scan for secrets before pushing |
 
 ---
 
-## Supported SQL Operations
+## Example prompts
 
-| Type | Keywords | Example Prompt |
-|------|----------|----------------|
-| **SELECT** | `SELECT`, `WITH` | "Show all customers from USA" |
-| **INSERT** | `INSERT` | "Add a customer named Jane from London" |
-| **UPDATE** | `UPDATE` | "Update all pending orders to processing" |
-| **DELETE** | `DELETE` | "Delete all cancelled orders" |
-| **REPLACE** | `REPLACE INTO` | "Upsert a product named Webcam HD at $79.99" |
-| **CREATE** | `CREATE TABLE` | "Create a notes table with id, content, created_at" |
-| **ALTER** | `ALTER TABLE` | "Add a discount_percent column to products" |
-| **DROP** | `DROP TABLE` | "Drop the notes table" |
-| **PRAGMA** | `PRAGMA` | "Show column info for the orders table" |
-| **EXPLAIN** | `EXPLAIN QUERY PLAN` | "Show the query plan for selecting delivered orders" |
+| Type | Prompt |
+|------|--------|
+| SELECT | Show all customers from USA |
+| SELECT | What are the top 5 best-selling products? |
+| INSERT | Add a customer named Jane from London |
+| UPDATE | Update all pending orders to processing |
+| DELETE | Delete all cancelled orders |
+| CREATE | Create a notes table with id, content, created_at |
+| PRAGMA | Show column info for the orders table |
 
 ---
 
-## Database Schema
+## Database schema
 
-The database is auto-created on startup with seed data.
+Seeded automatically on backend startup:
 
-| Table | Rows | Description |
-|-------|------|-------------|
-| `customers` | 15 | Customer profiles |
-| `products` | 15 | Electronics and Office products |
-| `orders` | 20 | Orders with status tracking |
-| `order_items` | 34 | Line items per order |
+| Table | Description |
+|-------|-------------|
+| `customers` | Customer profiles |
+| `products` | Electronics & office products |
+| `orders` | Orders with status tracking |
+| `order_items` | Line items per order |
 
 ```
 customers 1───* orders 1───* order_items *───1 products
 ```
 
-Schema is introspected live — any tables you create via natural language are immediately available.
-
 ---
 
-## Deployment
-
-### Environment Variables
+## Environment
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `OPENAI_API_KEY` | Yes | OpenAI API key |
 
-### Backend (Railway / Render / GCP Cloud Run)
+Copy from the template:
 
-1. Push to GitHub
-2. Connect repository
-3. Set `OPENAI_API_KEY` as an environment variable in the platform's dashboard
-4. Deploy
+```bash
+cp backend/.env.example backend/.env
+```
 
-### Frontend (Vercel / Netlify)
-
-1. Push to GitHub
-2. Import project, set root directory to `frontend`
-3. Build command: `npm run build`, output: `dist`
-4. Deploy
+`.env`, `*.db`, `node_modules`, and `dist` are gitignored — never commit secrets or runtime data.
 
 ---
 
-## Security
+## CI
 
-- `.env` files are in `.gitignore` — never committed
-- Database files (`*.db`, `*.sqlite`) are gitignored
-- `__pycache__`, `node_modules`, `dist` are all gitignored
-- `security-check.sh` scans for leaked API keys before push
-- CI/CD pipeline runs automated security checks on every push
-- `.env.example` contains only placeholder values
+On every push and pull request:
 
-**Before pushing:**
-
-```bash
-./security-check.sh
-```
-
----
-
-## CI/CD Pipeline
-
-Runs on every push and PR to `main` / `develop`:
-
-| Job | What it does |
-|-----|--------------|
-| Security Check | Scans for `.env`, `.db`, API keys in tracked files |
-| Backend Tests | Python syntax, Black formatting, mypy, Bandit security scan |
-| Frontend Tests | ESLint, Vite production build |
-| Integration Check | Required files present, `.env.example` safety, README exists |
-
----
-
-## Troubleshooting
-
-**Port already in use:**
-```bash
-make stop && make dev
-```
-
-**Database issues:**
-```bash
-make clean && make dev
-```
-
-**API key not working:**
-- Verify `backend/.env` exists and has `OPENAI_API_KEY=sk-...`
-- Restart the backend
+| Job | Checks |
+|-----|--------|
+| Security | No tracked `.env` / `*.db`, no leaked API keys |
+| Backend | Dependency install, Python syntax compile |
+| Frontend | ESLint + production Vite build |
+| Integration | Required project files present |
 
 ---
 

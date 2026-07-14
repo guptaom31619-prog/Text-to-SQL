@@ -92,7 +92,7 @@ function App() {
   return (
     <div className="container">
       <header>
-        <h1>Text-to-SQL AI</h1>
+        <h1>Text-to-SQL</h1>
         <p>Ask questions about customers, orders, and products in natural language</p>
       </header>
 
